@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>猎头通话助手 2.0</title><link rel="stylesheet" href="style.css"><body>
+<header class="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true">◈</span> Hunter AI Copilot <small>2.0</small></div>
+  <div class="top-right"><span class="capability">Demo · 本地规则 · 无大模型</span><div class="modes" aria-label="体验模式"><button id="demo-mode" type="button">自动演示</button><button id="free-mode" type="button" class="secondary">自由体验</button></div></div>
+</header>
+<main id="workbench" class="grid" data-phase="pre">
+<aside id="candidate" class="column candidate-column" aria-label="候选人画像" tabindex="0">
+  <section class="candidate-head"><div class="identity"><span class="avatar" aria-hidden="true">林</span><div><h1 id="candidate-name">林予衡</h1><p id="candidate-role">岑海证券 · 经理</p></div></div><p id="candidate-status" class="candidate-status">虚构案例 · 历史档案</p><p class="target-role"><span>目标岗位</span> 宁岭证券 · 投行高级经理</p></section>
+  <div class="candidate-details"><div class="row"><h2>人才画像</h2><button id="settings" class="link">行业分类</button></div><div id="profile"></div>
+  <section class="company-details"><h3>所在企业</h3><p>虚构券商 · 投资银行部，下设硬科技行业组，覆盖 IPO 与再融资业务。</p><div id="company"></div></section></div>
+</aside>
+<section class="column workspace" aria-label="通话工作区"><div class="row workspace-head"><div><h2 id="workspace-title" tabindex="-1">通话准备</h2><p id="workspace-note">了解岗位背景后开始模拟通话。</p></div><span id="count" class="badge"></span></div>
+<div id="prepare">
+  <h3>投行猎头通话演示</h3>
+  <p class="product-value">辅助金融猎头实时核验人才档案、挖掘职业诉求并生成标准化沟通记录。</p>
+  <div class="intro"><h4>目标岗位 · 宁岭证券投行高级经理</h4><p>深圳 · 硬科技 IPO 执行、问询回复和中介机构协调</p></div>
+  <button id="pre-start" type="button">开始模拟通话</button>
+  <p class="column-note">虚构候选人 · 36 句预设剧本 · 本地规则分析</p>
+</div>
+<div id="call" hidden><ol id="transcript" aria-label="通话转写" tabindex="0"></ol><div id="transcript-tools"><span id="typing" aria-hidden="true"><i></i><i></i><i></i></span><button id="latest" type="button" class="link" hidden>回到最新对话</button></div><div id="free-controls"><form id="input"><label for="speaker">发言人</label><select id="speaker"><option>候选人</option><option>顾问</option></select><label for="utterance">对话文本</label><textarea id="utterance" rows="2" placeholder="输入脱敏对话，或用“当前职级：高级经理”录入字段" maxlength="1000" required></textarea><div class="actions"><button type="submit">加入对话</button><button id="sample" type="button" class="secondary">播放下一句</button><button id="auto" type="button" class="secondary">自动播放</button></div></form><details class="voice"><summary>浏览器麦克风转写</summary><p>仅接收此设备麦克风，发言人需手动指定。浏览器可能将音频交给其语音服务。请在取得相关人员授权后启用。</p><label><input id="consent" type="checkbox"> 已取得授权并同意使用浏览器识别服务</label><div class="actions"><button id="mic" type="button" class="secondary">启动麦克风</button></div><p id="mic-status" role="status"></p></details></div></div>
+<div id="record" hidden>
+  <div class="record-toolbar"><span id="record-mode">阅读模式</span><div class="actions"><button id="edit-record" class="secondary">编辑</button><button id="copy">复制纪要</button><button id="review" class="link">查看原话</button></div></div>
+  <p id="status" role="status"></p>
+  <article id="record-text" aria-label="沟通纪要"></article>
+  <label for="notes" id="notes-label" hidden>编辑沟通纪要</label><textarea id="notes" rows="19" hidden></textarea>
+  <section id="evidence-panel" hidden><h3>对话原话</h3><ol id="review-lines"></ol></section>
+</div></section>
+<aside id="results" class="column results-column" aria-label="沟通成果" hidden>
+  <div class="results-head"><h2>本次沟通成果</h2><div id="outcomes" class="outcomes"></div></div>
+  <section class="result-section"><h3>档案变更</h3><div id="archive-changes"></div></section>
+  <section class="result-section"><h3>待跟进事项</h3><div id="follow-ups"></div></section>
+</aside>
+<aside id="assist" class="column assist-column" hidden aria-label="规则辅助" tabindex="0">
+  <div class="assist-head"><h2>通话辅助</h2><span class="assist-label">本地规则</span></div><section class="assist-section"><h3>当前推荐追问</h3><div id="suggestions"></div></section>
+  <section class="assist-section assessment"><div class="row"><h2>三维动态研判</h2></div><div id="dimensions"></div></section>
+</aside></main>
+<footer class="controls" aria-label="通话控制">
+  <div class="call-indicator"><span id="call-state" class="call-state"></span><span id="play-status"></span></div><div id="timeline" class="timeline"><progress id="play-progress" aria-label="模拟通话播放进度" max="144" value="0"></progress><span id="play-time">00:00 / 02:24</span></div>
+  <div class="control-actions">
+    <button id="start" type="button">开始模拟通话</button>
+    <div id="playback" class="control-actions"><button id="toggle" type="button">暂停</button><label>速度 <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label><label class="sound-control"><input id="sound" type="checkbox"> <span id="sound-label">模拟语音静音</span></label><button id="skip" class="secondary" type="button">跳至结尾</button></div>
+    <button id="reset" class="secondary" type="button">重新演示</button><button id="finish" type="button" class="secondary">结束通话</button>
+  </div>
+</footer>
+<dialog id="config"><form id="config-form"><h2>投行行业分类</h2><p>每行填写「标准分类 | 细分方向（逗号分隔）」。细分方向可留空。行业组原名和业务类型在画像中独立记录。</p><label for="schema">行业分类定义</label><textarea id="schema" rows="10" required></textarea><div id="config-error" role="alert"></div><div class="actions"><button>应用</button><button type="button" id="cancel" class="secondary">取消</button></div></form></dialog>
+<script type="module" src="app.mjs"></script></body></html>
